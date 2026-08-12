@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101d26" />
+    <meta name="description" content="A first-person simulation of the 12 August 2026 total solar eclipse from A Coruña, Spain." />
+    <title>Umbra 2026 — A Coruña Eclipse Experience</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" tabindex="0" aria-label="First-person 2026 total solar eclipse experience"></canvas>
+
+      <div id="glasses-filter" aria-hidden="true">
+        <div class="filter-mask filter-mask-top"></div>
+        <div class="filter-mask filter-mask-bottom"></div>
+        <div class="filter-mask filter-mask-left"></div>
+        <div class="filter-mask filter-mask-bridge"></div>
+        <div class="filter-mask filter-mask-right"></div>
+        <div class="filter-lens filter-lens-left"></div>
+        <div class="filter-lens filter-lens-right"></div>
+        <span class="filter-standard">SOLAR-FILTER VIEW · SIMULATION</span>
+      </div>
+
+      <div id="vision-effects" aria-hidden="true">
+        <div class="vision-glare"></div>
+        <div class="vision-afterimage vision-afterimage-a"></div>
+        <div class="vision-afterimage vision-afterimage-b"></div>
+        <div class="vision-blindspot"></div>
+        <div class="vision-vignette"></div>
+      </div>
+
+      <header id="hud" aria-live="polite">
+        <section class="hud-cluster event-cluster" aria-label="Eclipse event">
+          <div class="eyebrow"><span class="live-dot"></span> Real event simulation</div>
+          <div class="location-line">Parque de Bens · A Coruña</div>
+          <div class="date-line">12 AUG 2026 · <span id="local-clock">19:30:25 CEST</span></div>
+        </section>
+
+        <section class="hud-cluster countdown-cluster" aria-label="Eclipse countdown">
+          <div id="countdown-label" class="eyebrow">First contact in</div>
+          <div id="countdown-value" class="countdown-value">00:30</div>
+          <div class="phase-track" aria-hidden="true">
+            <span class="phase-notch notch-c1"></span>
+            <span class="phase-notch notch-c2"></span>
+            <span class="phase-notch notch-max"></span>
+            <span class="phase-notch notch-c3"></span>
+            <span class="phase-notch notch-c4"></span>
+            <span id="phase-progress"></span>
+          </div>
+        </section>
+
+        <section class="hud-cluster phase-cluster" aria-label="Current eclipse phase">
+          <div id="phase-name" class="phase-name">Before first contact</div>
+          <div class="coverage-row">
+            <span>Solar obscuration</span>
+            <strong id="coverage-value">0.0%</strong>
+          </div>
+          <div class="coverage-meter"><span id="coverage-fill"></span></div>
+        </section>
+
+        <button id="audio-toggle" class="icon-button" type="button" aria-label="Mute ambience" aria-pressed="false">
+          <span class="audio-on">♪</span><span class="audio-off">×</span>
+        </button>
+      </header>
+
+      <div id="reticle" aria-hidden="true"><span></span></div>
+
+      <div id="interaction-prompt" class="interaction-prompt" role="status">
+        <kbd>E</kbd><span id="interaction-text">Pick up the eclipse glasses</span>
+      </div>
+
+      <div id="safety-alert" class="safety-alert" role="alert">
+        <span class="safety-icon">!</span>
+        <span id="safety-text">Wear eclipse glasses before looking at the Sun</span>
+      </div>
+
+      <aside id="glasses-status" aria-label="Eclipse glasses status">
+        <div class="glasses-glyph" aria-hidden="true"><i></i><i></i></div>
+        <div>
+          <span class="eyebrow">Solar viewer</span>
+          <strong id="glasses-state">On picnic table</strong>
+        </div>
+        <span id="glasses-ready-dot"></span>
+      </aside>
+
+      <div id="controls-hint">
+        <span><kbd>WASD</kbd> move</span>
+        <span><span class="mouse-icon"></span> look</span>
+        <span><kbd>⇧</kbd> sprint</span>
+        <span><kbd>E</kbd> interact / glasses</span>
+      </div>
+
+      <section id="entry-card" aria-label="Start instructions">
+        <span class="eyebrow">The Atlantic coast · 19:30 CEST</span>
+        <h1>Umbra 2026</h1>
+        <p>Your eclipse glasses are on the picnic table. Collect them before first contact.</p>
+        <strong>Click anywhere to enter first-person view</strong>
+      </section>
+
+      <div id="pause-hint">Click the scene to resume · <kbd>Esc</kbd> releases the pointer</div>
+
+      <div id="totality-callout">
+        <span class="eyebrow">Totality</span>
+        <strong>Lower the glasses to see the corona</strong>
+        <span>Raise them again before third contact.</span>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
